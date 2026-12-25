@@ -53,7 +53,7 @@ def fetch_post(url):
     return post
 
 
-MAX_WIDTH = 2000  # px; the post column is 640px, so this still covers 3x screens
+MAX_WIDTH = 2000  # px; the post column is 700px, so this covers nearly 3x screens
 
 
 def shrink(path):
