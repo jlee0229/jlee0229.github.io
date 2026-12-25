@@ -2,7 +2,7 @@
 
 Jaeho Lee's personal site and blog. Static HTML and one stylesheet, served by GitHub Pages from the main branch (`.nojekyll`). Hand-written pages need no build. Blog posts are Markdown that `build.py` turns into HTML; `.github/workflows/build.yml` runs it on push to main and commits the output, so Pages settings stay "deploy from branch". Links are relative so the site works on github.io, a custom domain, or opened locally.
 
-Design (Nov 2026): patterned on the personal sites featured on deadsimplesites.com (Steph Ango, Paco Coursey, Lee Robinson, Tom MacWright, the Thinking Machines blog). One 640px column; name left and muted links right in the header; Inter 15px for pages, Source Serif 4 18px for post bodies (`--read` in `style.css`); weight 500 and a muted color instead of large headings; warm off-white `#fcfcfa` / off-black `#1c1b1a`, dark mode through `prefers-color-scheme`. Fonts are self-hosted in `fonts/`. The 7x7 panmagic matrix is a small mark above the bio.
+Design (Nov 2026): patterned on the personal sites featured on deadsimplesites.com (Steph Ango, Paco Coursey, Lee Robinson, Tom MacWright, the Thinking Machines blog). Since Dec 2026 the colors, centered post titles and rules follow Jaeho's Substack (leejaeho.substack.com), with the site's own fonts kept at Jaeho's request. One 700px column; name left and muted links right in the header, with a hairline under it; Inter 15px for pages, Source Serif 4 18px for post bodies (`--read` in `style.css`); post titles centered with an italic subtitle; a 1px rust rule and rust label above each home section (Jaeho wants these lines thin); cream `#f7f4ee`, ink `#231c1f`, one rust accent `--acc` `#8c4a2f` for links, section labels and the matrix mark; dark mode through `prefers-color-scheme` with a lighter rust. Fonts are self-hosted in `fonts/`. The 7x7 panmagic matrix is a small mark above the bio.
 
 ## Layout
 
@@ -12,7 +12,7 @@ Design (Nov 2026): patterned on the personal sites featured on deadsimplesites.c
 - `humanpath/`, `hivemusic/`: project pages (hand-written, `.post` + `.prose`), linked from the Projects rows; the rows keep app/site and code links.
 - `cosets-vs-irreps/`: experiment page (URL is linked from the resume; keep it). `writeup.html` is a standalone report with its own older styling.
 - `figures/`: `width_threshold.svg` (from `build_figures.py`, used on the cosets page), `perm7.svg`, `perm11.svg`, `hivemusic.jpg`, `humanpath.jpg` (thumbnails from the previous design; the home page no longer shows thumbnails).
-- `style.css`: the only stylesheet. Sections are `<section id=...><h2>Name</h2>`; the h2 renders as a muted label, so it needs no extra markup.
+- `style.css`: the only stylesheet. Sections are `<section id=...><h2>Name</h2>`; the h2 renders as a rust label, so it needs no extra markup.
 
 ## What goes on the site
 

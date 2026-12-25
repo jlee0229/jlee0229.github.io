@@ -53,7 +53,7 @@ def fetch_post(url):
     return post
 
 
-MAX_WIDTH = 2000  # px; the post column is 640px, so this still covers 3x screens
+MAX_WIDTH = 2000  # px; the post column is 700px, so this covers nearly 3x screens
 
 
 def shrink(path):
@@ -222,6 +222,14 @@ class Converter:
         if t == "blockquote":
             inner = self.blocks(n)
             return "\n".join(("> " + l) if l else ">" for l in inner.split("\n"))
+        if has_class(n, "pullquote"):
+            inner = self.blocks(n)
+            return "\n".join(("> " + l) if l else ">" for l in inner.split("\n"))
+        if t == "div" and n.get("data-collapsed-content"):
+            # Substack's "Show more" toggle; keep it collapsed, without the button text
+            body = n.find(class_="collapsed-content-body")
+            label = n.get("data-expand-label") or "Show more"
+            return f"<details>\n<summary>{label}</summary>\n\n{self.blocks(body)}\n\n</details>" if body else ""
         if t in ("ul", "ol"):
             return self.list(n, ordered=(t == "ol"))
         if t == "pre":

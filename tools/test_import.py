@@ -17,6 +17,8 @@ SAMPLE = """
     return x * 2</code></pre>
 <div><hr></div>
 <p>1. not a list</p>
+<div class="pullquote"><p>pulled</p><p>- Someone</p></div>
+<div class="collapsed-content" data-collapsed-content="true" data-expand-label="Show more" data-collapse-label="Show less"><details class="collapsed-content-details"><summary><span>Show more</span><span>Show less</span></summary><div class="collapsed-content-body"><p>hidden</p></div></details></div>
 <div class="subscription-widget-wrap-editor" data-component-name="SubscribeWidgetToDOM"><div class="subscription-widget"><p>Subscribe!</p></div></div>
 <div class="footnote" data-component-name="FootnoteToDOM"><a id="footnote-1" href="#footnote-anchor-1" class="footnote-number" contenteditable="false" target="_self">1</a><div class="footnote-content"><p>A note with <em>emphasis</em>.</p></div></div>
 """
@@ -47,6 +49,17 @@ def f(x):
 ---
 
 1\. not a list
+
+> pulled
+>
+> \- Someone
+
+<details>
+<summary>Show more</summary>
+
+hidden
+
+</details>
 
 [^1]: A note with *emphasis*.
 """

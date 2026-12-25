@@ -48,8 +48,8 @@ def py(y): return T + (1 - y) * (H - T - B)
 out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" '
        f'aria-label="Fraction of seeds that grok versus width over p squared">',
        """<style>
-:root{--bg:#fff;--fg:#1c1c1e;--mut:#6b6b70;--grid:#e4e4e8;--s7:#b45309;--s11:#1d4ed8;--s13:#047857}
-@media (prefers-color-scheme:dark){:root{--bg:#161618;--fg:#ececf0;--mut:#9a9aa2;--grid:#2e2e34;--s7:#f59e0b;--s11:#6ea0ff;--s13:#34d399}}
+:root{--bg:transparent;--fg:#1c1c1e;--mut:#6b6b70;--grid:#e4e4e8;--s7:#b45309;--s11:#1d4ed8;--s13:#047857}
+@media (prefers-color-scheme:dark){:root{--bg:transparent;--fg:#ececf0;--mut:#9a9aa2;--grid:#2e2e34;--s7:#f59e0b;--s11:#6ea0ff;--s13:#34d399}}
 text{font:13px system-ui,sans-serif;fill:var(--fg)} .m{fill:var(--mut);font-size:12px}
 .g{stroke:var(--grid);stroke-width:1} .ax{stroke:var(--mut);stroke-width:1}
 .s7{--c:var(--s7)}.s11{--c:var(--s11)}.s13{--c:var(--s13)}
