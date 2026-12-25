@@ -222,6 +222,14 @@ class Converter:
         if t == "blockquote":
             inner = self.blocks(n)
             return "\n".join(("> " + l) if l else ">" for l in inner.split("\n"))
+        if has_class(n, "pullquote"):
+            inner = self.blocks(n)
+            return "\n".join(("> " + l) if l else ">" for l in inner.split("\n"))
+        if t == "div" and n.get("data-collapsed-content"):
+            # Substack's "Show more" toggle; keep it collapsed, without the button text
+            body = n.find(class_="collapsed-content-body")
+            label = n.get("data-expand-label") or "Show more"
+            return f"<details>\n<summary>{label}</summary>\n\n{self.blocks(body)}\n\n</details>" if body else ""
         if t in ("ul", "ol"):
             return self.list(n, ordered=(t == "ol"))
         if t == "pre":
