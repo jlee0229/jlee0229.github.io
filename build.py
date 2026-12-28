@@ -172,7 +172,7 @@ def words(md_text):
 
 HEADER = """<header class="top">
 <a class="name" href="{up}">Jaeho Lee</a>
-<nav aria-label="Sections"><a href="{up}#writing">Writing</a><a href="{up}#research">Research</a><a href="{up}#projects">Projects</a></nav>
+<nav aria-label="Sections"><a href="{up}#writing">Writing</a><a href="{up}#papers">Papers</a><a href="{up}#projects">Projects</a></nav>
 </header>"""
 
 KATEX = """<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" crossorigin="anonymous">
