@@ -14,7 +14,7 @@
 <a class="name" href="../">Jaeho Lee</a>
 <nav aria-label="Sections">
 <!-- nav-writing --><a href="../#writing">Writing</a><!-- /nav-writing -->
-<a href="../#research">Research</a>
+<a href="../#papers">Papers</a>
 <a href="../#projects">Projects</a>
 </nav>
 </header>
@@ -23,57 +23,35 @@
 <article class="post">
 <header class="post-head">
 <h1>Cosets vs irreps</h1>
-<p class="subtitle">How small networks learn to multiply in a group, tested on 89 of them.</p>
-<p class="meta">September 2026 · Pre-registered, except where marked post hoc</p>
+<p class="subtitle">How do small networks learn to multiply in a group?</p>
+<p class="meta">September 2026 · <a href="https://github.com/jlee0229/cosets-vs-irreps">Code, models and reports</a></p>
 </header>
 
 <div class="prose">
-<p>Train a small neural network on the multiplication table of a group, with some of the entries hidden, and it can learn to fill in the rest. I wanted to know how it does that.</p>
+<p>They mostly use cosets, not irreducible representations. <a href="https://arxiv.org/abs/2302.03025">Chughtai et al.</a> had argued for irreps and <a href="https://arxiv.org/abs/2312.06581">Stander et al.</a> for cosets. I tested both on 89 one-hidden-layer ReLU networks of width 128, trained on 7 finite groups.</p>
 
-<p>There are two published answers, and they disagree. Chughtai et al. found that the neurons line up with the group's irreducible representations, or irreps.<sup class="fn"><a href="#fn1" id="fnref1">1</a></sup> Stander et al. found that they line up with cosets. A subgroup splits the whole group into equal pieces called cosets, and a coset neuron responds according to which piece its input falls in.</p>
+<h2>Pre-registered results</h2>
+<ul>
+<li>On <i>S</i><sub>5</sub>, all 50 networks put at least 90% of their neuron activity in coset-aligned neurons (median 100%). Untrained networks score 0.</li>
+<li>On the affine groups Aff(ℤ<sub><i>n</i></sub>), 3 of the 4 parts I could test were cosets. The fourth, at <i>n</i> = 21, was unclear.</li>
+<li>Neurons using a single irrep frequency never carried a majority on any group.</li>
+<li>For <i>n</i> = 15 and 21, every network solved the two prime factors separately.</li>
+</ul>
 
-<blockquote><p>Both papers study the same kind of model, so which one is right?</p></blockquote>
-
-<h2>The setup</h2>
-<p>Every model is a network with one hidden layer of 128 neurons. Chughtai et al. released the ones they trained, so I started there: 50 models on the symmetric group <i>S</i><sub>5</sub> and 8 on the dihedral groups <i>D</i><sub>59</sub> and <i>D</i><sub>61</sub>. I trained 31 more on the affine groups Aff(ℤ<sub><i>n</i></sub>) for <i>n</i> = 11, 15, 16 and 21. Those are the groups I know best: Sergiy Koshkin and I worked out their conjugacy classes and representations, so I knew what their irreps look like before I looked at a single neuron. Everything ran on one laptop.</p>
-<p>Before analyzing each batch of models, I wrote down what each answer predicts and froze those predictions in pre-registration files.<sup class="fn"><a href="#fn2" id="fnref2">2</a></sup></p>
-
-<h2>The answer: cosets</h2>
-<p>On <i>S</i><sub>5</sub>, all 50 models put at least 90% of their neuron activity in coset-aligned neurons, with a median of 100%. Untrained networks score 0. On the affine groups, 3 of the 4 parts I could test came out as plain cosets, and the fourth (<i>n</i> = 21) was unclear.</p>
-<p>The irrep version, where each neuron uses a single frequency, never carried a majority anywhere, even though it solves the task with less redundancy.</p>
-<p>The networks also split groups apart when they could. Since 15 = 3 · 5, Aff(ℤ<sub>15</sub>) behaves like a group for 3 and a group for 5 stuck together, and the same goes for 21 = 3 · 7. Every model solved the two pieces separately and never built the part that would combine them.</p>
-
-<h2>What each neuron does (post hoc)</h2>
-<p>None of what follows was pre-registered, so I'd treat it as a lead. On the prime cases I went through the neurons one at a time. Each coset neuron picks one coset and pushes down the network's score for every answer in it, which rules out answers the product can't be. Replacing each neuron's input pattern with its average over the coset leaves accuracy unchanged, and removing the coset part drops accuracy to near chance.</p>
-<p>The coset circuit is also cheaper in one sense. Under ReLU it gets 6 to 24 times as much margin per unit of weight as the irrep circuit, which would explain why training with weight decay favors it.</p>
-<p>If the network builds cosets, I can build the same circuit by hand and count its neurons. On Aff(𝔽<sub><i>p</i></sub>) it needs about <i>p</i><sup>2</sup>, and that is where training starts to work reliably. At <i>p</i> = 11, none of 3 seeds learn the task at width 100 and all 3 do at width 140. At <i>p</i> = 13, all 5 runs fail at width 128, and every run at width 160 or above succeeds.</p>
+<h2>Post hoc results</h2>
+<ul>
+<li>Each coset neuron lowers the score of every answer in one coset. Removing the coset part drops accuracy to near chance.</li>
+<li>Under ReLU, the coset circuit gets 6 to 24 times as much margin per unit of weight as the irrep circuit.</li>
+<li>Networks learn Aff(𝔽<sub><i>p</i></sub>) reliably once the width reaches about <i>p</i><sup>2</sup>.</li>
+</ul>
 
 <figure>
 <img src="../figures/width_threshold.svg" alt="Fraction of seeds that grok versus hidden width over p squared, for p = 7, 11 and 13">
-<figcaption>The fraction of seeds that learn the task within 100k epochs, against hidden width divided by <i>p</i><sup>2</sup>. Aff(𝔽<sub>7</sub>) uses 60% of pairs for training, because at 40% it's limited by data. Each point is 1 to 6 seeds, and <i>p</i> = 13 has a single seed at most widths. Three points come from earlier runs in the width-grid notes.</figcaption>
+<figcaption>Fraction of seeds that learn the task within 100k epochs, against width divided by <i>p</i><sup>2</sup>. Each point is 1 to 6 seeds. <i>p</i> = 7 trains on 60% of pairs, the others on 40%.</figcaption>
 </figure>
 
-<p>I also changed the activation function. With |<i>t</i>| instead of ReLU, the networks build the same coset circuit. With a quadratic activation the coset preference disappears, and the networks don't switch to irreps either.</p>
-<p>Last, I tried training with sparse weights, keeping only 30% or 10% of each weight matrix. None of 5 runs on Aff(ℤ<sub>11</sub>) got above chance in 100k epochs, against 3 of 3 normal runs on the same seeds. The sparse models memorized the training examples just as fast but never generalized, and they showed no coset structure.</p>
-
-<h2>What didn't work</h2>
-<p>Aff(ℤ<sub>13</sub>) never learned at width 128, which fits the width results, since 13<sup>2</sup> = 169. The memorizer control I used for <i>S</i><sub>5</sub> was the wrong null, and I recorded it as a design error. I withdrew one prediction because it turned out to be true by definition, and two predictions for Aff(ℤ<sub>15</sub>) came out inconclusive.</p>
-<p>I also pushed the repository as one commit after the work was done, so git history can't show when I froze each pre-registration. The only record of the order is the date written inside each file.</p>
-<p>The result is narrow. Every pre-registered model is a one-hidden-layer ReLU network of width 128, trained with one of two optimizers, and which structure a network picks is known to depend on how it's trained. So the coset preference is a claim about this setting. Which structure forms first during training is still open.</p>
-
-<h2>Code and notes</h2>
-<ul>
-<li><a href="https://github.com/jlee0229/cosets-vs-irreps">Code, trained models and reports</a></li>
-<li><a href="https://github.com/jlee0229/cosets-vs-irreps/blob/main/results/affine/width_grid.md">Width-grid notes</a> and <a href="https://github.com/jlee0229/cosets-vs-irreps/blob/main/results/affine/activation.md">activation notes</a></li>
-<li><a href="writeup.html">The original lab report for <i>S</i><sub>5</sub> and the dihedral groups</a></li>
-</ul>
-
-<section class="footnotes">
-<ol>
-<li id="fn1">An irrep writes each group element as a matrix that can't be split into smaller independent blocks. Every representation of a finite group is built out of irreps. <a class="fn-back" href="#fnref1">↩</a></li>
-<li id="fn2">Once a network is trained, it's easy to find whatever structure you expected to find. Writing the predictions down first was my way around that. <a class="fn-back" href="#fnref2">↩</a></li>
-</ol>
-</section>
+<h2>Limits</h2>
+<p>This covers one architecture and two optimizers. Two predictions for Aff(ℤ<sub>15</sub>) were inconclusive, one was withdrawn because it was true by definition, and my memorizer control for <i>S</i><sub>5</sub> was the wrong null. I pushed the repository after the work was done, so only the dates inside the pre-registration files show when they were frozen.</p>
 </div>
 </article>
 </main>

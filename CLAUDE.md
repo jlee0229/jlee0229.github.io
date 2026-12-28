@@ -6,12 +6,12 @@ Design (Nov 2026): patterned on the personal sites featured on deadsimplesites.c
 
 ## Layout
 
-- `index.html`: home. Header, the matrix mark (x -> 2x+1 mod 7), bio, contact line, then Writing (generated between `<!-- posts -->` markers; don't edit by hand), Research, Projects, News as one-line rows (`.rows`: title, muted `.s` lines, muted date `.d` on the right).
+- `index.html`: home. Header, the matrix mark (x -> 2x+1 mod 7), bio, contact line, then Writing (generated between `<!-- posts -->` markers; don't edit by hand), Math papers (`#papers`), Projects, News as one-line rows (`.rows`: title, muted `.s` lines, muted date `.d` on the right).
 - `writing/<slug>/index.md` + `images/`: blog posts. Front matter `title`, `date` (YYYY-MM-DD), optional `subtitle`, `substack`. `build.py` writes `index.html` next to each, the home Writing list, the Writing nav link (`<!-- nav-writing -->` slots), and `feed.xml`. Folders starting with `_` are drafts and never built (`build.py --preview` builds them into the gitignored `_preview/`). Math: `$...$` and `$$...$$`, rendered by KaTeX via `math.js`. See `writing/README.md`.
 - `tools/import_substack.py`: Substack post URL -> Markdown post with images downloaded. `tools/test_import.py` checks the converter. The Action takes a `substack_url` input.
-- `humanpath/`, `hivemusic/`: project pages (hand-written, `.post` + `.prose`), linked from the Projects rows; the rows keep app/site and code links.
-- `cosets-vs-irreps/`: experiment page (URL is linked from the resume; keep it). `writeup.html` is a standalone report with its own older styling.
-- `figures/`: `width_threshold.svg` (from `build_figures.py`, used on the cosets page), `perm7.svg`, `perm11.svg`, `hivemusic.jpg`, `humanpath.jpg` (thumbnails from the previous design; the home page no longer shows thumbnails).
+- Projects have no write-up pages (removed Dec 2026): the row title links to the app or site, with one sentence and a code link.
+- `cosets-vs-irreps/`: experiment page, results only (URL is linked from the resume; keep it). `writeup.html` is a standalone report with its own older styling.
+- `figures/`: `width_threshold.svg` (from `build_figures.py`, used on the cosets page), `perm7.svg`, `perm11.svg`.
 - `style.css`: the only stylesheet. Sections are `<section id=...><h2>Name</h2>`; the h2 renders as a rust label, so it needs no extra markup.
 
 ## What goes on the site
@@ -35,6 +35,7 @@ Be selective. Published or accepted papers, finished experiments, finished proje
 
 ## No AI tells
 
+- Length: Jaeho finds AI write-ups bloated (Dec 2026). Outside the blog, state the main results directly and stop: one sentence per paper or project, no background, motivation or how-it-works sections.
 - Visual: no cards, pill badges, shadows, gradients, rounded boxes, icon rows, emoji, uppercase letter-spaced labels, numbered eyebrows, left-border callouts, hero taglines, or decorative stock images. Images are real figures from the work. No logo mark next to the name.
 - Copy: first person, plain, specific. No em dashes. No forced groups of three, no "Most recently:" style fragments, no inflated words (pivotal, showcase, passionate, leverage). Active voice. Lead with the result; say what failed. Say "research in the Fiete Lab", not "UROP".
 - Headings and nav in sentence case.
